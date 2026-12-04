@@ -82,6 +82,7 @@ Try: "What demo trigger types are available?"
 - 检索：`src/lib/kb/search-docs.ts` 按关键词取全文；没有命中就返回空数组
 - Route：`/api/kb` 只挂 `searchKnowledge`。模型只根据取回的段落回答；`hits` 为空就说明知识库里没有
 - `/workbench` 的提示词不动，避免带动 `pnpm eval`
+- 回归：`pnpm kb-check`。不调模型，只核对三句：静默时段命中 `quiet-hours.md`，`copy-review` 命中 `publish-policy.md`，短信字数为空
 
 Try: "When can marketing notifications be sent?"
 
