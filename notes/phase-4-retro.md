@@ -48,7 +48,7 @@
 
 ## 7. 未做 / 下次加深（2～3 条）
 
-- 工作台会话：刷新还在（地址栏 `?session=` + 服务端内存表）。`next dev` 重启会丢；主聊天和 `/hitl` 仍不持久化。
+- 工作台会话：刷新还在（地址栏 `?session=`）。消息写在 `temp/workbench-sessions.json`，`next dev` 重启也还在；删掉文件或换 `?session=` 就是空对话。主聊天和 `/hitl` 仍不持久化。
 - 有多步审批需求时再看 LangGraph
 - tc-06：先留着，单轮没有上文也强制发布，会把空文案发出去。
 - Generative UI：模型只交结构化数据，版式由组件决定。previewNotification 的 execute 返回 trigger_type_code, title, content, cta_text, locale。MessageItem 看到 tool-previewNotification 且状态是 output-available 时，把 part.output 交给 NotificationPreviewCard。Markdown 做不到固定的标题、正文、按钮三格，模型一改措辞，版式就散。协议的版本就是这份字段清单：要加字段，同时改 tool 的返回值和 NotificationPreviewCardProps。旧消息里没有新字段时，卡片用默认值，例如 cta_text 缺了就显示 View details。
