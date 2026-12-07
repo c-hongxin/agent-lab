@@ -90,7 +90,7 @@ Try: "What is the SMS character limit?"
 
 ### 会话是否持久化
 
-工作台 `/workbench` 会把对话放在服务端内存表里，刷新后还在（地址栏 `?session=`）。`next dev` 重启会丢。主聊天和 `/hitl` 仍只活在前端 `useChat` 内存里，刷新即清空。
+工作台 `/workbench` 会把对话写到 `temp/workbench-sessions.json`，刷新后还在（地址栏 `?session=`）。`next dev` 重启也还在。删掉这个文件，或换一个 `?session=`，就是空对话。主聊天和 `/hitl` 仍只活在前端 `useChat` 内存里，刷新即清空。
 
 ## 与普通 Chat 的差异
 
