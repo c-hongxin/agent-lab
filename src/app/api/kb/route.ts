@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     },
     system:
       "You answer questions about the demo notification knowledge base. " +
-      "Before answering, call searchKnowledge with user's question. " +
+      "Before answering, call searchKnowledge exactly once. " +
       "Answer only with facts that appear in the returned excerpts, and name the source file. " +
       "If hits is empty, say the knowledge base does not contain that fact. " +
       "Do not guess a number, owner, or address that was not in the excerpts. " +
