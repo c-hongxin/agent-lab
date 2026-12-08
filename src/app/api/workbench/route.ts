@@ -32,6 +32,14 @@ export async function POST(req: Request) {
     // 前端 stop() 会 abort 这次请求，服务端生成跟着停。
     abortSignal: req.signal,
     // 与 pnpm eval 一致。不设的话走 DeepSeek 默认采样，同一句会换工具。
+    onStepFinish({ toolCalls, usage, finishReason }) {
+      console.log(
+        "[workbench step]",
+        finishReason,
+        toolCalls.map((call) => call.toolName),
+        usage,
+      );
+    },
     temperature: 0,
   });
 
