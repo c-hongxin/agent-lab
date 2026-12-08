@@ -38,6 +38,7 @@
 - 本仓怎么跑（cases / 命令 / 看哪些数）：evals/cases.jsonc（20+）+ pnpm eval；看工具选对率、校验通过率、平均步数、失败分布。
 - 改 prompt 或 schema 后怎么回归：用同一批 case 再跑一遍，对比数字，不靠手测两句。
 - 我读数字时注意到的局限：校验可以到 9/9；未知 code 已改为先 `getCopySchema`、不导出，`bt-04` 通过。剩下的 `tool_miss` 是 `tc-06`（单轮没有草稿仍要求发布）。
+- 检索观测：`/kb` 用 `onStepFinish` 看每一步的问句、hits 和 token。同一步搜两遍时，提示词改成 exactly once 后再问同样两句，hits 仍是 1 和 0，第一步输出 token 会少一截。
 
 **收获句：** 评测是固定考题 + 可对比数字；该配置必须回归。
 
