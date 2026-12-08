@@ -30,14 +30,16 @@ export async function POST(req: Request) {
       "Do not guess a number, owner, or address that was not in the excerpts. " +
       "Answer in English.",
     abortSignal: req.signal,
-    // 每一步结束打一行：结束原因、tool 名和入参、这一步的 token。
-    onStepFinish({ toolCalls, usage, finishReason }) {
-      console.log(
-        "[kb step]",
-        finishReason,
-        toolCalls.map((call) => ({ name: call.toolName, input: call.input })),
+    // 每一步结束打一行：结束原因、检索问句、命中篇数、这一步的 token。
+    onStepFinish({ toolCalls, toolResults, usage, finishReason }) {
+      console.log("[kb step]", finishReason, {
+        calls: toolCalls.map((call) => call.input),
+        hits: toolResults.map((result) => {
+          const output = result.output as { hits?: unknown[] };
+          return Array.isArray(output?.hits) ? output.hits.length : 0;
+        }),
         usage,
-      );
+      });
     },
     temperature: 0,
   });
