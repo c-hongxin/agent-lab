@@ -30,6 +30,15 @@ export async function POST(req: Request) {
       "Do not guess a number, owner, or address that was not in the excerpts. " +
       "Answer in English.",
     abortSignal: req.signal,
+    // 每一步结束打一行：结束原因、这一步调了哪些 tool、token 用量。
+    onStepFinish({ toolCalls, usage, finishReason }) {
+      console.log(
+        "[kb step]",
+        finishReason,
+        toolCalls.map((call) => call.toolName),
+        usage,
+      );
+    },
     temperature: 0,
   });
 
