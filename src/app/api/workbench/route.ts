@@ -49,6 +49,10 @@ export async function POST(req: Request) {
         usage,
       );
     },
+    // 整次请求结束打一行。totalUsage 是各步相加，同一段上文会重复计入 input。
+    onFinish({ totalUsage }) {
+      console.log("[workbench request]", totalUsage);
+    },
     temperature: 0,
   });
 
