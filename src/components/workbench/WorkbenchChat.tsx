@@ -67,16 +67,17 @@ export function WorkbenchChat() {
       });
   }, [setMessages]);
 
-  // messages 一变就写回内存表。loaded 是 ref，放进依赖也不会因此重跑。
+  // 一轮结束再落盘。streaming / submitted 时 messages 每次片段都会变，写盘会把日志淹没。
   useEffect(() => {
     const id = sessionIdRef.current;
     if (!loaded.current || !id) return;
+    if (status === "streaming" || status === "submitted") return;
     void fetch("/api/workbench/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, messages }),
     });
-  }, [messages]);
+  }, [messages, status]);
 
   return (
     <div className="mx-auto flex h-[calc(100vh-4rem)] w-full max-w-3xl flex-col px-4 py-6">

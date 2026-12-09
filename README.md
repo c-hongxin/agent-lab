@@ -6,13 +6,14 @@
 
 ## 当前进度
 
-| 阶段 | 状态            | 说明                                                                         |
-| ---- | --------------- | ---------------------------------------------------------------------------- |
-| 0    | 笔记已建        | `notes/phase-0-concepts.md`                                                  |
-| 1    | **Demo A 完成** | 流式 Chat + Stop + 双 tool + `parts` / ToolCallCard                          |
-| 2    | **Demo B 完成** | HITL + 预览卡 + Retry；主 Chat 已合并；[`/hitl`](http://localhost:3000/hitl) |
-| 3    | **Demo C 完成** | `/workbench`、fixtures、copy-schema                                          |
-| 4    | **阶段 4 完成** | `pnpm eval`、MCP 实验 [`/mcp-lab`](http://localhost:3000/mcp-lab)、安全小节  |
+| 阶段 | 状态 | 说明 |
+| --- | --- | --- |
+| 0 | 笔记已建 | `notes/phase-0-concepts.md` |
+| 1 | **Demo A 完成** | 流式 Chat + Stop + 双 tool + `parts` / ToolCallCard |
+| 2 | **Demo B 完成** | HITL + 预览卡 + Retry；主 Chat 已合并；[`/hitl`](http://localhost:3000/hitl) |
+| 3 | **Demo C 完成** | `/workbench`、fixtures、copy-schema |
+| 4 | **阶段 4 完成** | `pnpm eval`、MCP 实验 [`/mcp-lab`](http://localhost:3000/mcp-lab)、安全小节 |
+| 检索 | **已接上** | `/kb`，只根据 `docs/kb` 的假文档回答 |
 
 ## 如何启动
 
@@ -29,10 +30,10 @@ pnpm dev
 
 环境变量（见 `.env.example`）：
 
-| 变量               | 说明                              |
-| ------------------ | --------------------------------- |
+| 变量 | 说明 |
+| --- | --- |
 | `DEEPSEEK_API_KEY` | 必填；只放在 `.env.local`，勿提交 |
-| `DEEPSEEK_MODEL`   | 可选，默认 `deepseek-v4-flash`    |
+| `DEEPSEEK_MODEL` | 可选，默认 `deepseek-v4-flash` |
 
 Key 只在服务端 Route Handler 使用；浏览器 Network 里不应出现 API Key。
 
@@ -60,6 +61,8 @@ Key 只在服务端 Route Handler 使用；浏览器 Network 里不应出现 API
 
 基于 AI SDK 实现通知文案 Agent 工作台：流式对话、Tool Calling、HITL 与 Generative 预览；覆盖「查类型 → 填参数 → 生成文案 → 预览 → 导出」链路。数据均为自造 fixture，Inspired by notification workflows。API Key 仅 `.env.local`。
 
+- 观测：`/api/workbench` 每个 step 在终端打出工具名、`validateFields` 的 `ok` / `missing` 和 token。只给设计名、不给原因时，结果是 `ok=false missing=reject_reason`，下一步 `stop`，没有预览也没有导出。提示词未改，`pnpm eval` 不受影响。`[workbench request]` 的 `totalUsage` 是各步相加。最后一步的 input 不是整次提问的用量；`cachedInputTokens` 已经包含在 input 里
+
 Try: "Write a bounty rejection notice. Design name is Desktop Organizer Box, reason is unclear toolpath. Preview and export locale."
 
 ### Phase 4 · MCP 小实验
@@ -73,9 +76,24 @@ Try: "Write a bounty rejection notice. Design name is Desktop Organizer Box, rea
 
 Try: "What demo trigger types are available?"
 
+### 检索 · 假知识库
+
+页面：<http://localhost:3000/kb>
+
+- 语料：`docs/kb/` 四篇自造制度。`README.md` 不参与检索，因为里面点了故意没写的事实
+- 检索：`src/lib/kb/search-docs.ts` 按关键词取全文；没有命中就返回空数组
+- Route：`/api/kb` 只挂 `searchKnowledge`。模型只根据取回的段落回答；`hits` 为空就说明知识库里没有
+- `/workbench` 的提示词不动，避免带动 `pnpm eval`
+- 回归：`pnpm kb-check`。不调模型，只核对三句：静默时段命中 `quiet-hours.md`，`copy-review` 命中 `publish-policy.md`，短信字数为空
+- 观测：`/api/kb` 每个 step 会在终端打出检索语句、命中篇数和 token。提示词要求 `searchKnowledge` 只调一次，避免同一步搜两遍
+
+Try: "When can marketing notifications be sent?"
+
+Try: "What is the SMS character limit?"
+
 ### 会话是否持久化
 
-工作台 `/workbench` 会把对话放在服务端内存表里，刷新后还在（地址栏 `?session=`）。`next dev` 重启会丢。主聊天和 `/hitl` 仍只活在前端 `useChat` 内存里，刷新即清空。
+工作台 `/workbench` 会把对话写到 `temp/workbench-sessions.json`，刷新后还在（地址栏 `?session=`）。`next dev` 重启也还在。删掉这个文件，或换一个 `?session=`，就是空对话。主聊天和 `/hitl` 仍只活在前端 `useChat` 内存里，刷新即清空。
 
 ## 与普通 Chat 的差异
 
@@ -88,11 +106,11 @@ Try: "What demo trigger types are available?"
 
 ## 与 B 端列表页的差异
 
-| B 端典型列表页                                  | Demo A Chat                                           |
-| ----------------------------------------------- | ----------------------------------------------------- |
+| B 端典型列表页 | Demo A Chat |
+| --- | --- |
 | 一次 `request` 拿全量 `data.list`，表格一次画完 | UI 由 **消息流** 驱动：SSE / 流式 chunk 陆续到达再更新 |
-| 行数据静态、交互是筛选 / 分页                   | 交互是发送、Stop、tool 状态变化                       |
-| 取消请求 ≈ 关掉 loading                         | Stop 后消息可能半截保留，并有明确「已停止」态         |
+| 行数据静态、交互是筛选 / 分页 | 交互是发送、Stop、tool 状态变化 |
+| 取消请求 ≈ 关掉 loading | Stop 后消息可能半截保留，并有明确「已停止」态 |
 
 一句话：列表页是「请求 → 整包数据 → 渲染」；Chat 是「持续推送的消息 / part 状态机 → 渲染」。
 
@@ -174,11 +192,11 @@ pnpm eval
 
 Latest run (Demo C workbench, 20 cases; English prompts):
 
-| Metric               | Result        |
-| -------------------- | ------------- |
+| Metric | Result |
+| --- | --- |
 | Tool choice accuracy | 95.0% (19/20) |
-| Validation pass rate | 100.0% (9/9)  |
-| Avg steps            | 3.5           |
-| Failure distribution | tool_miss 1   |
+| Validation pass rate | 100.0% (9/9) |
+| Avg steps | 3.5 |
+| Failure distribution | tool_miss 1 |
 
 Note: the remaining miss is `tc-06` (publish with no prior draft in a single turn). Eval calls use temperature 0.
