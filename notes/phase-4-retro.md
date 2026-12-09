@@ -37,7 +37,7 @@
 
 - 本仓怎么跑（cases / 命令 / 看哪些数）：evals/cases.jsonc（20+）+ pnpm eval；看工具选对率、校验通过率、平均步数、失败分布。
 - 改 prompt 或 schema 后怎么回归：用同一批 case 再跑一遍，对比数字，不靠手测两句。
-- 我读数字时注意到的局限：校验可以到 9/9；未知 code 已改为先 `getCopySchema`、不导出，`bt-04` 通过。剩下的 `tool_miss` 是 `tc-06`（单轮没有草稿仍要求发布）。
+- 我读数字时注意到的局限：校验可以到 9/9；未知 code 已改为先 `getCopySchema`、不导出，`bt-04` 通过。剩下的 `tool_miss` 是 `tc-06`：单轮说 【把刚起草的驳回文案发布】，模型只调用 `getCopySchema` 后就 `stop`，没有 `publishCopy`。
 - 检索观测：`/kb` 用 `onStepFinish` 看每一步的问句、hits 和 token。同一步搜两遍时，提示词改成 exactly once 后再问同样两句，hits 仍是 1 和 0，第一步输出 token 会少一截。
 - 工作台观测：`/workbench` 用 `onStepFinish` 看工具名、校验的 `ok` / `missing` 和 token。缺 `reject_reason` 时校验返回 `ok=false`，下一步直接 `stop`，不会预览或导出。`[workbench request]` 是各步 token 相加，最后一步的 input 不能当成整次用量。
 
@@ -52,7 +52,7 @@
 
 - 工作台会话：刷新还在（地址栏 `?session=`）。消息写在 `temp/workbench-sessions.json`，`next dev` 重启也还在；删掉文件或换 `?session=` 就是空对话。主聊天和 `/hitl` 仍不持久化。
 - 有多步审批需求时再看 LangGraph
-- tc-06：先留着，单轮没有上文也强制发布，会把空文案发出去。
+- tc-06：先留着。没有上下文时模型不调用 `publishCopy`，确认卡不会出现，考卷仍记 `tool_miss`。
 - Generative UI：模型只交结构化数据，版式由组件决定。previewNotification 的 execute 返回 trigger_type_code, title, content, cta_text, locale。MessageItem 看到 tool-previewNotification 且状态是 output-available 时，把 part.output 交给 NotificationPreviewCard。Markdown 做不到固定的标题、正文、按钮三格，模型一改措辞，版式就散。协议的版本就是这份字段清单：要加字段，同时改 tool 的返回值和 NotificationPreviewCardProps。旧消息里没有新字段时，卡片用默认值，例如 cta_text 缺了就显示 View details。
 - Eval：考卷固定，提示词和 schema 变了就再跑同一批题。pnpm eval 读 evals/cases.jsonc，用 evals/run.ts 打分。系统提示词只在 workbench-system.ts，页面和评测一起变。改 Zod 字段名也要再跑：mf-04 仍要求 missing 里有 announcement_summary，字段改名而考卷没改，这题会变成 missing_mismatch。对比的是同一份卷子上的四项数字，不是重新手测两句。
 - MCP：工作台的 tool 写在本仓库里，由 Route Handler 直接调用。MCP 是另一个进程里的工具包，本仓用 stdio 拉起 mcp/demo-triggers-server.ts，只暴露只读的 list_demo_triggers。/api/mcp-lab 用 createMCPClient 拿到工具再交给 streamText。/workbench 不走这套路。发布和试发仍是 Chat tool 加 HITL，不放进 MCP，避免一条可复用通道写业务。
