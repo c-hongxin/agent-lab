@@ -61,7 +61,7 @@ Key 只在服务端 Route Handler 使用；浏览器 Network 里不应出现 API
 
 基于 AI SDK 实现通知文案 Agent 工作台：流式对话、Tool Calling、HITL 与 Generative 预览；覆盖「查类型 → 填参数 → 生成文案 → 预览 → 导出」链路。数据均为自造 fixture，Inspired by notification workflows。API Key 仅 `.env.local`。
 
-- 观测：`/api/workbench` 每个 step 在终端打出工具名、`validateFields` 的 `ok` / `missing` 和 token。只给设计名、不给原因时，结果是 `ok=false missing=reject_reason`，下一步 `stop`，没有预览也没有导出。提示词未改，`pnpm eval` 不受影响
+- 观测：`/api/workbench` 每个 step 在终端打出工具名、`validateFields` 的 `ok` / `missing` 和 token。只给设计名、不给原因时，结果是 `ok=false missing=reject_reason`，下一步 `stop`，没有预览也没有导出。提示词未改，`pnpm eval` 不受影响。`[workbench request]` 的 `totalUsage` 是各步相加。最后一步的 input 不是整次提问的用量；`cachedInputTokens` 已经包含在 input 里
 
 Try: "Write a bounty rejection notice. Design name is Desktop Organizer Box, reason is unclear toolpath. Preview and export locale."
 
