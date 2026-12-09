@@ -39,6 +39,7 @@
 - 改 prompt 或 schema 后怎么回归：用同一批 case 再跑一遍，对比数字，不靠手测两句。
 - 我读数字时注意到的局限：校验可以到 9/9；未知 code 已改为先 `getCopySchema`、不导出，`bt-04` 通过。剩下的 `tool_miss` 是 `tc-06`（单轮没有草稿仍要求发布）。
 - 检索观测：`/kb` 用 `onStepFinish` 看每一步的问句、hits 和 token。同一步搜两遍时，提示词改成 exactly once 后再问同样两句，hits 仍是 1 和 0，第一步输出 token 会少一截。
+- 工作台观测：`/workbench` 用 `onStepFinish` 看工具名、校验的 `ok` / `missing` 和 token。缺 `reject_reason` 时校验返回 `ok=false`，下一步直接 `stop`，不会预览或导出。
 
 **收获句：** 评测是固定考题 + 可对比数字；该配置必须回归。
 
