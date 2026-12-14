@@ -163,7 +163,7 @@ agent-lab/
 
 ### 写操作必须 HITL
 
-`publishCopy`、`sendTestEmail` **没有服务端 `execute`**：流停在 `input-available`，前端 `ApprovalCard` 批准后再 `addToolOutput`；拒绝则 `output-error`，且 system prompt 要求勿重试。演示里也不真发信、不落库。
+`publishCopy`、`sendTestEmail` **没有服务端 `execute`**：流停在 `input-available`，前端 `ApprovalCard` 批准后再 `addToolOutput`；拒绝则 `output-error`，且 system prompt 要求勿重试。已有草稿后再发布，批准或拒绝后下一步都是 `stop`，没有第二次 `publishCopy`。演示里也不真发信、不落库。
 
 读操作（列表 / schema / 校验 / 预览 / 导出）可自动执行。
 
