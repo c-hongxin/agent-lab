@@ -20,6 +20,7 @@
   "markdownAutoSpace.formatOnDocument": false,
   "markdownAutoSpace.diagnostics.enable": true,
   "markdownAutoSpace.rules": {
+    "MAS004": false,
     "MAS009": false
   }
 }
