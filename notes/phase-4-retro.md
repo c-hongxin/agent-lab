@@ -19,7 +19,7 @@
 
 ## 3. 写操作必须 HITL（Demo B / C）
 
-- 本仓 HITL 怎么做（无 `execute` → …）：写 tool 不挂服务端 execute，停在 input-available，确认卡批准后走 addToolOutput，拒绝走 output-error，且 prompt 要求勿重试。
+- 本仓 HITL 怎么做（无 `execute` → …）：写 tool 不挂服务端 execute，停在 input-available，确认卡批准后走 addToolOutput，拒绝走 output-error，且 prompt 要求勿重试。已有草稿后再发布，拒绝 `publishCopy` 后下一步是 `stop`，没有第二次调用。
 - 哪些可读自动、哪些必须人批：自动——listTriggerTypes/getCopySchema/validateFields/previewNotification/exportLocaleSnippet；人批——publishCopy/sendTestEmail
 - HITL 和权限的区别：HITL 是人确认这一下；权限是服务端按角色决定能不能调、能不能发到某环境。人批了后端仍要鉴权。密钥只放 .env.local + Route Handler，不进浏览器。
 
