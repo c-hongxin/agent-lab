@@ -39,7 +39,7 @@
 - 改 prompt 或 schema 后怎么回归：用同一批 case 再跑一遍，对比数字，不靠手测两句。
 - 我读数字时注意到的局限：改【没有草稿就不发布】之后，连续两遍 `pnpm eval` 都是工具选择 18/20、校验 8/9。`tc-06` 稳定为 `tool_miss`，模型不调工具，并说还没有草稿。另一道失败在 `mf-04` 和 `mf-05` 之间互换，都是只调用 `getCopySchema`，因此同时记 `tool_miss`、`validate_mismatch`、`missing_mismatch`。加上「已给字段必须校验、查完 schema 不能停」之后，这一遍是工具选择 19/20、校验 9/9、平均步数 3.1，失败只剩 `tc-06` 的 `tool_miss`。`mf-04` 和 `mf-05` 都过了。
 - 检索观测：`/kb` 用 `onStepFinish` 看每一步的问句、hits 和 token。同一步搜两遍时，提示词改成 exactly once 后再问同样两句，hits 仍是 1 和 0，第一步输出 token 会少一截。
-- 工作台观测：`/workbench` 用 `onStepFinish` 看工具名、校验的 `ok` / `missing` 和 token。缺 `reject_reason` 时校验返回 `ok=false`，下一步直接 `stop`，不会预览或导出。`[workbench request]` 是各步 token 相加，最后一步的 input 不能当成整次用量。
+- 工作台观测：`/workbench` 用 `onStepFinish` 看工具名、校验的 `ok` / `missing` 和 token。缺 `reject_reason` 时校验返回 `ok=false`，下一步直接 `stop`，不会预览或导出。`[workbench request]` 是各步 token 相加，最后一步的 input 不能当成整次用量。只给公告标题时，同一步调用 `getCopySchema` 和 `validateFields`，第一次 `missing` 是 `announcement_title,announcement_summary`。下一步再校验，`ok=false`，`missing` 只剩 `announcement_summary`，然后 `stop`，不会预览或导出。
 
 **收获句：** 评测是固定考题 + 可对比数字；该配置必须回归。
 
