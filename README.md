@@ -194,9 +194,9 @@ Latest run (Demo C workbench, 20 cases; English prompts):
 
 | Metric | Result |
 | --- | --- |
-| Tool choice accuracy | 90.0% (18/20) |
-| Validation pass rate | 88.9% (8/9) |
-| Avg steps | 3.3, then 3.4 |
-| Failure distribution | tool_miss 2, validate_mismatch 1, missing_mismatch 1 |
+| Tool choice accuracy | 95.0% (19/20) |
+| Validation pass rate | 100% (9/9) |
+| Avg steps | 3.1 |
+| Failure distribution | tool_miss 1 |
 
-Note: two runs after the no-draft publish rule. `tc-06` stays `tool_miss`. The other miss swaps between `mf-04` and `mf-05`.
+Note: one run after requiring validateFields when any field values are already present. `mf-04` and `mf-05` pass. `tc-06` stays `tool_miss`.
