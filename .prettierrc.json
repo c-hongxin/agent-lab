@@ -1,0 +1,4 @@
+{
+  "plugins": ["@tofrankie/prettier-plugin-compact-markdown-table"],
+  "tableLayout": "compact"
+}

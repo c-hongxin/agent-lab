@@ -168,6 +168,20 @@ async function runCase(c: Case) {
 
     if (fails.length > 0) {
       console.log(`    tools: ${[...toolNames].join(", ") || "(none)"}`);
+      if (toolNames.size === 0) {
+        // 没调工具时，模型的文字回复就是这次失败的轨迹。
+        const text = result.text.replace(/\s+/g, " ").trim();
+        console.log(`      text: ${text.slice(0, 240)}`);
+      }
+      for (const step of steps) {
+        for (const call of step.toolCalls ?? []) {
+          // AI SDK 5 的入参在 input，旧字段是 args。
+          const payload = call.input ?? call.args;
+          console.log(
+            `      ${call.toolName}: ${JSON.stringify(payload ?? {})}`,
+          );
+        }
+      }
     }
   } catch (err) {
     fails.push("error");

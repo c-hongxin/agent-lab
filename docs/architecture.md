@@ -11,14 +11,14 @@ Browser UI（`/workbench` / `useChat`）
 
 ## Tools
 
-| Tool                            | 执行端                   | 说明                                         |
-| ------------------------------- | ------------------------ | -------------------------------------------- |
-| `listTriggerTypes`              | 服务端                   | 读 fixtures，可按 category 过滤              |
-| `getCopySchema`                 | 服务端                   | 读 copy-schema，返回必填字段                 |
-| `validateFields`                | 服务端                   | Zod `safeParse`，返回 ok / missing / errors  |
-| `previewNotification`           | 服务端返回结构，前端画卡 | `NotificationPreviewCard`                    |
-| `exportLocaleSnippet`           | 服务端                   | `JSON.stringify` 转义后的 zh-CN / en-US 片段 |
-| `publishCopy` / `sendTestEmail` | 无 `execute`             | HITL：确认卡 → `addToolOutput`；拒绝则不重试 |
+| Tool | 执行端 | 说明 |
+| --- | --- | --- |
+| `listTriggerTypes` | 服务端 | 读 fixtures，可按 category 过滤 |
+| `getCopySchema` | 服务端 | 读 copy-schema，返回必填字段 |
+| `validateFields` | 服务端 | Zod `safeParse`，返回 ok / missing / errors |
+| `previewNotification` | 服务端返回结构，前端画卡 | `NotificationPreviewCard` |
+| `exportLocaleSnippet` | 服务端 | `JSON.stringify` 转义后的 zh-CN / en-US 片段 |
+| `publishCopy` / `sendTestEmail` | 无 `execute` | HITL：确认卡 → `addToolOutput`；拒绝则不重试 |
 
 ## 不做
 

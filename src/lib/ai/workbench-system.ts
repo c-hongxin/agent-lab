@@ -11,7 +11,7 @@ export const workbenchSystemPrompt =
   "After preview, or when the user asks to export locale / snippet, " +
   "call exportLocaleSnippet for zh-CN and en-US. " +
   "Before exportLocaleSnippet, call getCopySchema with that trigger_type_code. If it returns ok:false, do not call exportLocaleSnippet. " +
-  "When the user asks to publish, call publishCopy. " +
+  "When the user asks to publish, call publishCopy only if this conversation already contains the title and content. If it does not, say there is no draft yet and do not call publishCopy. " +
   "When the user asks to send a test email, call sendTestEmail. " +
   "If a write tool is denied, do not retry it. " +
   "Answer in English. Data comes from demo fixtures only.";

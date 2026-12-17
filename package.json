@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "eval": "tsx --env-file=.env.local evals/run.ts"
+    "eval": "tsx --env-file=.env.local evals/run.ts",
+    "kb-check": "tsx evals/kb-search.ts"
   },
   "dependencies": {
     "@ai-sdk/mcp": "^1.0.100",
@@ -22,12 +23,14 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@tofrankie/prettier-plugin-compact-markdown-table": "^0.0.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^16.4.7",
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4",
     "tsx": "^4.19.3",
     "typescript": "^5"
