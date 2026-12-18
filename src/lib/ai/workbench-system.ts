@@ -4,6 +4,8 @@ export const workbenchSystemPrompt =
   "When the user asks what notification / trigger types exist, " +
   "or asks to list categories like work/system, call listTriggerTypes. " +
   "When the user asks which fields a trigger needs, call getCopySchema. " +
+  "When the user already gave any field values, call validateFields in this turn even if some required fields are still missing. " +
+  "Looking up the schema with getCopySchema is not a stopping point. " +
   "When the user provides field values for a notification, call validateFields. " +
   "Pass trigger_type_code exactly as the user wrote it. Do not replace an unknown code with a similar supported one. " +
   "Pass only field values the user actually gave. Do not invent missing required fields. " +

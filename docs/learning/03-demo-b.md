@@ -4,11 +4,11 @@
 
 ## 要读什么
 
-| 主题              | 读法             |
-| ----------------- | ---------------- |
-| Human-in-the-Loop | **精读 + 照做**  |
-| Generative UI     | **精读**         |
-| Tool 无 result    | **遇到错误时查** |
+| 主题 | 读法 |
+| --- | --- |
+| Human-in-the-Loop | **精读 + 照做** |
+| Generative UI | **精读** |
+| Tool 无 result | **遇到错误时查** |
 
 **资料链接**
 
@@ -33,10 +33,10 @@
 
 ## UI 方案（二选一，Week 3 前定稿）
 
-| 方案               | 做法                                              |
-| ------------------ | ------------------------------------------------- |
+| 方案 | 做法 |
+| --- | --- |
 | A. Ant Design 自研 | `List` + `Card` + `Modal` 做 Thread；贴近运营后台 |
-| B. assistant-ui    | 用现成 Thread 组件，少写布局                      |
+| B. assistant-ui | 用现成 Thread 组件，少写布局 |
 
 **本仓库定稿（Demo B 收尾）**：**先不引入 AntD / assistant-ui**，继续用现有 Tailwind + 自研组件（`ApprovalCard` / `NotificationPreviewCard` / `MessageList`）。贴近方案 A 的「自研 Thread」，UI 库留给 Demo C 工作台再评估。
 
@@ -71,23 +71,23 @@ idle
 
 预览卡 UI 至少包含：
 
-| 字段                | 示例（假）                        |
-| ------------------- | --------------------------------- |
-| `trigger_type_code` | `bounty_review_rejected`          |
-| `title`             | 图纸审核未通过                    |
-| `body`              | 您提交的「桌面收纳盒」未通过审核… |
-| `cta_label`         | 查看详情                          |
-| `locale`            | `zh-CN`                           |
+| 字段 | 示例（假） |
+| --- | --- |
+| `trigger_type_code` | `bounty_review_rejected` |
+| `title` | 图纸审核未通过 |
+| `body` | 您提交的「桌面收纳盒」未通过审核… |
+| `cta_label` | 查看详情 |
+| `locale` | `zh-CN` |
 
 数据来自 tool result，**不要** 写死在公司仓库的 `triggerTypes.ts` 里拷贝。
 
 ## 交付物
 
-| 交付物                                        | 说明               |
-| --------------------------------------------- | ------------------ |
-| Demo B 可运行                                 | HITL + 预览卡      |
-| `docs/demo-b-state-machine.md`                | 状态机说明         |
-| `components/chat/ApprovalCard.tsx`            | 确认卡组件         |
+| 交付物 | 说明 |
+| --- | --- |
+| Demo B 可运行 | HITL + 预览卡 |
+| `docs/demo-b-state-machine.md` | 状态机说明 |
+| `components/chat/ApprovalCard.tsx` | 确认卡组件 |
 | `components/chat/NotificationPreviewCard.tsx` | Generative UI 预览 |
 
 ## 验收标准

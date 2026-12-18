@@ -2,11 +2,11 @@
 
 ## Chat tool vs MCP
 
-|          | Chat tool                       | MCP                       |
-| -------- | ------------------------------- | ------------------------- |
-| 定义位置 | Route Handler / `src/lib/tools` | 外部 MCP server 进程      |
-| 适合     | 本应用业务逻辑                  | 跨应用复用的能力包        |
-| 本仓库   | Demo A～C 主路径                | 阶段 4 实验（`/mcp-lab`） |
+|  | Chat tool | MCP |
+| --- | --- | --- |
+| 定义位置 | Route Handler / `src/lib/tools` | 外部 MCP server 进程 |
+| 适合 | 本应用业务逻辑 | 跨应用复用的能力包 |
+| 本仓库 | Demo A～C 主路径 | 阶段 4 实验（`/mcp-lab`） |
 
 ## 实验记录
 

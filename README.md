@@ -61,7 +61,7 @@ Key 只在服务端 Route Handler 使用；浏览器 Network 里不应出现 API
 
 基于 AI SDK 实现通知文案 Agent 工作台：流式对话、Tool Calling、HITL 与 Generative 预览；覆盖「查类型 → 填参数 → 生成文案 → 预览 → 导出」链路。数据均为自造 fixture，Inspired by notification workflows。API Key 仅 `.env.local`。
 
-- 观测：`/api/workbench` 每个 step 在终端打出工具名、`validateFields` 的 `ok` / `missing` 和 token。只给设计名、不给原因时，结果是 `ok=false missing=reject_reason`，下一步 `stop`，没有预览也没有导出。`[workbench request]` 的 `totalUsage` 是各步相加。最后一步的 input 不是整次提问的用量；`cachedInputTokens` 已经包含在 input 里。
+- 观测：`/api/workbench` 每个 step 在终端打出工具名、`validateFields` 的 `ok` / `missing` 和 token。只给设计名、不给原因时，结果是 `ok=false missing=reject_reason`，下一步 `stop`，没有预览也没有导出。`[workbench request]` 的 `totalUsage` 是各步相加。最后一步的 input 不是整次提问的用量；`cachedInputTokens` 已经包含在 input 里。只给公告标题、不给摘要时，同一步会 `getCopySchema` 并 `validateFields`，第一次 `missing=announcement_title,announcement_summary`；下一步再 `validateFields`，结果是 `ok=false missing=announcement_summary`，然后 `stop`，没有预览也没有导出。
 
 Try: "Write a bounty rejection notice. Design name is Desktop Organizer Box, reason is unclear toolpath. Preview and export locale."
 
@@ -194,9 +194,9 @@ Latest run (Demo C workbench, 20 cases; English prompts):
 
 | Metric | Result |
 | --- | --- |
-| Tool choice accuracy | 90.0% (18/20) |
-| Validation pass rate | 88.9% (8/9) |
-| Avg steps | 3.3, then 3.4 |
-| Failure distribution | tool_miss 2, validate_mismatch 1, missing_mismatch 1 |
+| Tool choice accuracy | 95.0% (19/20) |
+| Validation pass rate | 100% (9/9) |
+| Avg steps | 3.1 |
+| Failure distribution | tool_miss 1 |
 
-Note: two runs after the no-draft publish rule. `tc-06` stays `tool_miss`. The other miss swaps between `mf-04` and `mf-05`.
+Note: one run after requiring validateFields when any field values are already present. `mf-04` and `mf-05` pass. `tc-06` stays `tool_miss`.

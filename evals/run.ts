@@ -86,8 +86,7 @@ function collectValidateResults(steps: StepLike[]) {
     for (const tr of step.toolResults ?? []) {
       if (tr.toolName !== "validateFields") continue;
       const r = (tr.output ?? tr.result) as
-        | { ok?: boolean; missing?: string[] }
-        | undefined;
+        { ok?: boolean; missing?: string[] } | undefined;
       if (r) outs.push(r);
     }
   }
@@ -101,8 +100,7 @@ function collectExportLocales(steps: StepLike[]) {
     for (const call of step.toolCalls ?? []) {
       if (call.toolName !== "exportLocaleSnippet") continue;
       const payload = (call.input ?? call.args) as
-        | Record<string, unknown>
-        | undefined;
+        Record<string, unknown> | undefined;
       const locale = payload?.locale;
       if (typeof locale === "string") locales.add(locale);
     }
