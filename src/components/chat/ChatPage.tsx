@@ -82,7 +82,8 @@ export function ChatPage() {
       <header className="mb-4">
         <h1 className="text-xl font-semibold">agent-lab · Demo A + B</h1>
         <p className="text-sm text-zinc-500">
-          Streaming chat + Stop + dual tools + HITL writes + notification preview
+          Streaming chat + Stop + dual tools + HITL writes + notification
+          preview
         </p>
         <p className="mt-1 text-sm">
           <Link href="/hitl" className="text-blue-600 hover:underline">

@@ -8,14 +8,14 @@
 
 ## 官方主线（读 + 做）
 
-| 顺序 | 内容                   | 读法              |
-| ---- | ---------------------- | ----------------- |
-| 1    | 快速开始               | **当天跑通**      |
-| 2    | Tools and Tool Calling | **精读**          |
-| 3    | Chatbot UI             | **扫过**          |
-| 4    | Chatbot Tool Usage     | **精读 + 照做**   |
-| 5    | 结构化输出             | **与 Zod 一起看** |
-| 6    | HITL                   | **预习 only**     |
+| 顺序 | 内容 | 读法 |
+| --- | --- | --- |
+| 1 | 快速开始 | **当天跑通** |
+| 2 | Tools and Tool Calling | **精读** |
+| 3 | Chatbot UI | **扫过** |
+| 4 | Chatbot Tool Usage | **精读 + 照做** |
+| 5 | 结构化输出 | **与 Zod 一起看** |
+| 6 | HITL | **预习 only** |
 
 **具体动作**（对应上表顺序）
 
@@ -37,11 +37,11 @@
 
 **补充（做到 Demo A 时用）**
 
-| 主题                | 何时看       |
-| ------------------- | ------------ |
-| 停止流 / Abort      | 做 Stop 按钮 |
-| AbortController     | 同上         |
-| SSE                 | 流式卡住时   |
+| 主题 | 何时看 |
+| --- | --- |
+| 停止流 / Abort | 做 Stop 按钮 |
+| AbortController | 同上 |
+| SSE | 流式卡住时 |
 | Cookbook / Examples | 需要抄结构时 |
 
 **资料链接**
@@ -53,15 +53,15 @@
 
 ## 建议日程（工作日 1～1.5h / 天）
 
-| 天  | 任务概要                     | 勾选 |
-| --- | ---------------------------- | ---- |
-| D1  | 初始化仓库 + Getting Started | [√]  |
-| D2  | Tools 文档 + 服务端 tool     | [√]  |
-| D3  | Tool Usage + `parts` 分渲染  | [√]  |
-| D4  | 客户端 tool + `ToolCallCard` | [√]  |
-| D5  | Stop + 拆 `MessageList`      | [√]  |
-| D6  | Zod 入参校验 + 错误态 UI     | [√]  |
-| D7  | Demo A README + 对照验收     | [√]  |
+| 天 | 任务概要 | 勾选 |
+| --- | --- | --- |
+| D1 | 初始化仓库 + Getting Started | [√] |
+| D2 | Tools 文档 + 服务端 tool | [√] |
+| D3 | Tool Usage + `parts` 分渲染 | [√] |
+| D4 | 客户端 tool + `ToolCallCard` | [√] |
+| D5 | Stop + 拆 `MessageList` | [√] |
+| D6 | Zod 入参校验 + 错误态 UI | [√] |
+| D7 | Demo A README + 对照验收 | [√] |
 
 **每日要点**
 
@@ -79,15 +79,15 @@
 
 ### 功能清单
 
-| #   | 功能         |
-| --- | ------------ |
-| 1   | 流式回复     |
-| 2   | Stop         |
-| 3   | 服务端 tool  |
-| 4   | 客户端 tool  |
-| 5   | `parts` 渲染 |
-| 6   | Tool 状态 UI |
-| 7   | 组件拆分     |
+| # | 功能 |
+| --- | --- |
+| 1 | 流式回复 |
+| 2 | Stop |
+| 3 | 服务端 tool |
+| 4 | 客户端 tool |
+| 5 | `parts` 渲染 |
+| 6 | Tool 状态 UI |
+| 7 | 组件拆分 |
 
 **要求**（对应上表）
 
@@ -141,11 +141,11 @@ agent-lab/
 
 ## 交付物
 
-| 交付物           | 说明                                   |
-| ---------------- | -------------------------------------- |
-| 练习仓库可运行   | 本地 `pnpm dev` 能聊天                 |
-| Demo A 功能      | 功能清单全部满足                       |
-| `README.md`      | 含启动说明 + 两段差异说明              |
+| 交付物 | 说明 |
+| --- | --- |
+| 练习仓库可运行 | 本地 `pnpm dev` 能聊天 |
+| Demo A 功能 | 功能清单全部满足 |
+| `README.md` | 含启动说明 + 两段差异说明 |
 | Git 提交（可选） | 至少 2～3 个有意义 commit，勿含 `.env` |
 
 ## 验收标准
@@ -159,12 +159,12 @@ agent-lab/
 
 ## 常见卡点
 
-| 现象                                 | 处理概要                                   |
-| ------------------------------------ | ------------------------------------------ |
-| `Tool invocation must have a result` | 客户端 tool 忘了 `addToolOutput`           |
-| 流式不出字                           | 检查 route 是否返回 data stream response   |
-| tool 只执行不显示                    | 遍历 `message.parts`，不要只渲染 `content` |
-| 中文站与代码不一致                   | 对照英文站同页                             |
+| 现象 | 处理概要 |
+| --- | --- |
+| `Tool invocation must have a result` | 客户端 tool 忘了 `addToolOutput` |
+| 流式不出字 | 检查 route 是否返回 data stream response |
+| tool 只执行不显示 | 遍历 `message.parts`，不要只渲染 `content` |
+| 中文站与代码不一致 | 对照英文站同页 |
 
 **处理细节**
 
@@ -179,10 +179,10 @@ agent-lab/
 
 ## 与后续阶段的关系
 
-| Demo A 能力            | Demo B / C 怎么用                                                     |
-| ---------------------- | --------------------------------------------------------------------- |
-| `parts` + ToolCallCard | Demo B 加 ApprovalCard；Demo C 加 PreviewCard                         |
-| 服务端 / 客户端 tool   | Demo C 的 `validateFields` 服务端、`previewNotification` 可客户端渲染 |
-| Zod                    | Demo C `copy-schema` 包                                               |
+| Demo A 能力 | Demo B / C 怎么用 |
+| --- | --- |
+| `parts` + ToolCallCard | Demo B 加 ApprovalCard；Demo C 加 PreviewCard |
+| 服务端 / 客户端 tool | Demo C 的 `validateFields` 服务端、`previewNotification` 可客户端渲染 |
+| Zod | Demo C `copy-schema` 包 |
 
 下一份：[Demo B](./03-demo-b.md) · 返回 [学习方案首页](../../工程师学习.md)

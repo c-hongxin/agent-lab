@@ -27,7 +27,9 @@ export function ApprovalCard({
       <p className="mb-2 font-medium text-amber-900 dark:text-amber-100">
         {title}
       </p>
-      {children ? <div className="mb-2 space-y-1 text-xs">{children}</div> : null}
+      {children ? (
+        <div className="mb-2 space-y-1 text-xs">{children}</div>
+      ) : null}
       <div className="flex gap-2">
         <button
           type="button"

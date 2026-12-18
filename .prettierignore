@@ -1,0 +1,12 @@
+# 锁文件不要让 Prettier 重排，避免无意义大 diff
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# 构建与依赖
+node_modules
+.next
+out
+dist
+coverage
+temp

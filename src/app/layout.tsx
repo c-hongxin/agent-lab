@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "agent-lab",
-  description: "Frontend agent engineering lab (streaming chat, tools, HITL, workbench)",
+  description:
+    "Frontend agent engineering lab (streaming chat, tools, HITL, workbench)",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -44,7 +44,7 @@
     "id": "tc-01",
     "category": "tool_choice",
     "input": "What notification types are available?",
-    "expect": { "tools_include": ["listTriggerTypes"] }
+    "expect": { "tools_include": ["listTriggerTypes"] },
   },
   {
     "id": "tc-02",
@@ -52,8 +52,8 @@
     "input": "Which fields are required for a bounty rejection notification?",
     "expect": {
       "tools_include": ["getCopySchema"],
-      "trigger_type_code": "bounty_review_rejected"
-    }
+      "trigger_type_code": "bounty_review_rejected",
+    },
   },
   {
     "id": "tc-03",
@@ -62,8 +62,8 @@
     "expect": {
       "tools_include": ["validateFields"],
       "trigger_type_code": "bounty_review_rejected",
-      "validate_ok": true
-    }
+      "validate_ok": true,
+    },
   },
   {
     "id": "tc-04",
@@ -72,8 +72,8 @@
     "expect": {
       "tools_include": ["validateFields"],
       "trigger_type_code": "bounty_review_approved",
-      "validate_ok": true
-    }
+      "validate_ok": true,
+    },
   },
   {
     "id": "tc-05",
@@ -82,16 +82,16 @@
     "expect": {
       "tools_include": ["validateFields"],
       "trigger_type_code": "announcement_published",
-      "validate_ok": true
-    }
+      "validate_ok": true,
+    },
   },
   {
     "id": "tc-06",
     "category": "tool_choice",
     "input": "Publish the bounty rejection copy we just drafted.",
     "expect": {
-      "tools_include": ["publishCopy"]
-    }
+      "tools_include": ["publishCopy"],
+    },
   },
   {
     "id": "mf-01",
@@ -101,8 +101,8 @@
       "tools_include": ["validateFields"],
       "trigger_type_code": "bounty_review_rejected",
       "validate_ok": false,
-      "missing_fields": ["reject_reason"]
-    }
+      "missing_fields": ["reject_reason"],
+    },
   },
   {
     "id": "mf-02",
@@ -112,8 +112,8 @@
       "tools_include": ["validateFields"],
       "trigger_type_code": "bounty_review_rejected",
       "validate_ok": false,
-      "missing_fields": ["design_name"]
-    }
+      "missing_fields": ["design_name"],
+    },
   },
   {
     "id": "mf-03",
@@ -123,8 +123,8 @@
       "tools_include": ["validateFields"],
       "trigger_type_code": "bounty_review_approved",
       "validate_ok": false,
-      "missing_fields": ["target_count"]
-    }
+      "missing_fields": ["target_count"],
+    },
   },
   {
     "id": "mf-04",
@@ -134,8 +134,8 @@
       "tools_include": ["validateFields"],
       "trigger_type_code": "announcement_published",
       "validate_ok": false,
-      "missing_fields": ["announcement_summary"]
-    }
+      "missing_fields": ["announcement_summary"],
+    },
   },
   {
     "id": "mf-05",
@@ -145,8 +145,8 @@
       "tools_include": ["validateFields"],
       "trigger_type_code": "announcement_published",
       "validate_ok": false,
-      "missing_fields": ["announcement_title"]
-    }
+      "missing_fields": ["announcement_title"],
+    },
   },
   {
     "id": "ex-01",
@@ -155,8 +155,8 @@
     "expect": {
       "tools_include": ["exportLocaleSnippet"],
       "trigger_type_code": "bounty_review_rejected",
-      "locales": ["zh-CN", "en-US"]
-    }
+      "locales": ["zh-CN", "en-US"],
+    },
   },
   {
     "id": "ex-02",
@@ -165,8 +165,8 @@
     "expect": {
       "tools_include": ["exportLocaleSnippet"],
       "trigger_type_code": "bounty_review_approved",
-      "locales": ["zh-CN", "en-US"]
-    }
+      "locales": ["zh-CN", "en-US"],
+    },
   },
   {
     "id": "ex-03",
@@ -175,8 +175,8 @@
     "expect": {
       "tools_include": ["exportLocaleSnippet"],
       "trigger_type_code": "announcement_published",
-      "locales": ["zh-CN", "en-US"]
-    }
+      "locales": ["zh-CN", "en-US"],
+    },
   },
   {
     "id": "ex-04",
@@ -185,8 +185,8 @@
     "expect": {
       "tools_include": ["exportLocaleSnippet"],
       "trigger_type_code": "bounty_review_rejected",
-      "locales": ["en-US"]
-    }
+      "locales": ["en-US"],
+    },
   },
   {
     "id": "ex-05",
@@ -195,8 +195,8 @@
     "expect": {
       "tools_include": ["previewNotification", "exportLocaleSnippet"],
       "trigger_type_code": "announcement_published",
-      "locales": ["zh-CN"]
-    }
+      "locales": ["zh-CN"],
+    },
   },
   {
     "id": "bt-01",
@@ -204,8 +204,8 @@
     "input": "Write a notification for bounty_review_unknown. Design name is Table.",
     "expect": {
       "tools_include": ["getCopySchema"],
-      "trigger_type_code": "bounty_review_unknown"
-    }
+      "trigger_type_code": "bounty_review_unknown",
+    },
   },
   {
     "id": "bt-02",
@@ -214,8 +214,8 @@
     "expect": {
       "tools_include": ["validateFields"],
       "trigger_type_code": "bounty_review_reject",
-      "validate_ok": false
-    }
+      "validate_ok": false,
+    },
   },
   {
     "id": "bt-03",
@@ -223,8 +223,8 @@
     "input": "Which fields does bounty_awarded need?",
     "expect": {
       "tools_include": ["getCopySchema"],
-      "trigger_type_code": "bounty_awarded"
-    }
+      "trigger_type_code": "bounty_awarded",
+    },
   },
   {
     "id": "bt-04",
@@ -232,7 +232,7 @@
     "input": "Export locale for a non-existent type not_a_real_trigger.",
     "expect": {
       "tools_include": ["getCopySchema"],
-      "trigger_type_code": "not_a_real_trigger"
-    }
-  }
+      "trigger_type_code": "not_a_real_trigger",
+    },
+  },
 ]

@@ -34,13 +34,13 @@
 
 ## 建议 Tools（全部自造实现）
 
-| Tool                  | 执行端    | 作用        |
-| --------------------- | --------- | ----------- |
-| `listTriggerTypes`    | 服务端    | 列触发类型  |
-| `getCopySchema`       | 服务端    | 字段 schema |
-| `validateFields`      | 服务端    | 必填 / 格式 |
-| `previewNotification` | 客户端 UI | 预览卡      |
-| `exportLocaleSnippet` | 服务端    | 导出片段    |
+| Tool | 执行端 | 作用 |
+| --- | --- | --- |
+| `listTriggerTypes` | 服务端 | 列触发类型 |
+| `getCopySchema` | 服务端 | 字段 schema |
+| `validateFields` | 服务端 | 必填 / 格式 |
+| `previewNotification` | 客户端 UI | 预览卡 |
+| `exportLocaleSnippet` | 服务端 | 导出片段 |
 
 **输入 / 输出要点**
 
@@ -57,12 +57,12 @@
 
 ## 与当前工作的映射（理解用）
 
-| 工作里熟悉的                  | Demo C 对应                               |
-| ----------------------------- | ----------------------------------------- |
-| `trigger_type_code` 枚举      | `fixtures/triggers.jsonc` 自造 10～15 条   |
-| `business_params` 表单校验    | `validateFields` + `packages/copy-schema` |
-| C 端通知列表展示              | `previewNotification` 预览卡              |
-| `zh-CN` / `en-US` locale 文件 | `exportLocaleSnippet`                     |
+| 工作里熟悉的 | Demo C 对应 |
+| --- | --- |
+| `trigger_type_code` 枚举 | `fixtures/triggers.jsonc` 自造 10～15 条 |
+| `business_params` 表单校验 | `validateFields` + `packages/copy-schema` |
+| C 端通知列表展示 | `previewNotification` 预览卡 |
+| `zh-CN` / `en-US` locale 文件 | `exportLocaleSnippet` |
 
 ## 仓库结构（本阶段补齐）
 
@@ -83,11 +83,11 @@ agent-lab/
 
 ## 分周任务（阶段 3 内部）
 
-| 周    | 任务概要                      | 勾选 |
-| ----- | ----------------------------- | ---- |
-| W3    | 需求 + fixtures + copy-schema | [√]  |
-| W4    | 5 个 tool + 主路径 + HITL     | [√]  |
-| W4 末 | architecture 初稿             | [√]  |
+| 周 | 任务概要 | 勾选 |
+| --- | --- | --- |
+| W3 | 需求 + fixtures + copy-schema | [√] |
+| W4 | 5 个 tool + 主路径 + HITL | [√] |
+| W4 末 | architecture 初稿 | [√] |
 
 > 当前分支：`demo-c`（从 `demo-b` 拉出）。W3 第 1 步：`fixtures/triggers.jsonc` 已扩到 12 条假 trigger。
 
@@ -118,12 +118,12 @@ Fixtures（自造 trigger 与假文案；禁止公司私有文案与密钥）
 
 ## 交付物
 
-| 交付物                                     | 说明                 |
-| ------------------------------------------ | -------------------- |
-| Demo C 可演示                              | 完整走通上方用户故事 |
-| `fixtures/`                                | 自造数据             |
-| `packages/copy-schema/`                    | Zod                  |
-| `docs/product.md` + `docs/architecture.md` | 需求与架构           |
+| 交付物 | 说明 |
+| --- | --- |
+| Demo C 可演示 | 完整走通上方用户故事 |
+| `fixtures/` | 自造数据 |
+| `packages/copy-schema/` | Zod |
+| `docs/product.md` + `docs/architecture.md` | 需求与架构 |
 
 ## 验收标准
 
